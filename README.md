@@ -6,7 +6,7 @@
 [![docs](https://raw.githubusercontent.com/flowscripter/dynamic-cli-framework-api/badges/docs.svg)](https://flowscripter.github.io/dynamic-cli-framework-api/index.html)
 [![license](https://raw.githubusercontent.com/flowscripter/dynamic-cli-framework-api/badges/license.svg)](https://github.com/flowscripter/dynamic-cli-framework-api/blob/main/LICENSE)
 
-> API for the [dynamic-cli-framework](https://github.com/flowscripter/dynamic-cli-framework)
+> API for [dynamic-cli-framework](https://github.com/flowscripter/dynamic-cli-framework)
 
 ## Usage
 
