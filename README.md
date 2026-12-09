@@ -30,6 +30,39 @@ Key exports:
 - Core service interfaces and their `*_SERVICE_ID` identifiers (`PrinterService`, `TableGeneratorService`, `SyntaxHighlighterService`, `ConfigurationService`, etc.) used to look up services via `Context`.
 - `StartupService`/`StartupTask`, `ShutdownService`/`ShutdownTask` - priority-ordered registration of work to run once during CLI startup/shutdown, via `registerTask({id, priority, run})` on either.
 
+### Discriminated Complex Options
+
+A `ComplexOption` can set `discriminator` to the name of one of its properties. That
+property's `allowableValues` each name another property of the option (a group), and the value
+given selects exactly one group: the selected group is required and the others must be absent.
+A group can be a simple option or a nested complex option. When prompted, the discriminator is
+asked first and then only the selected group. On the command line the arguments can be given in
+any order:
+
+```typescript
+const shape: ComplexOption = {
+  name: "shape",
+  type: ComplexValueTypeName.COMPLEX,
+  discriminator: "kind",
+  properties: [
+    { name: "kind", type: ValueTypeName.STRING, allowableValues: ["circle", "rectangle"] },
+    { name: "circle", type: ValueTypeName.NUMBER },
+    {
+      name: "rectangle",
+      type: ComplexValueTypeName.COMPLEX,
+      properties: [
+        { name: "width", type: ValueTypeName.NUMBER },
+        { name: "height", type: ValueTypeName.NUMBER },
+      ],
+    },
+  ],
+};
+```
+
+`--shape.rectangle.width=2 --shape.rectangle.height=3 --shape.kind=rectangle` is valid, while
+`--shape.kind=circle --shape.rectangle.width=2` is rejected. See the `discriminator` TSDoc for
+the full rules, including an empty `allowableValues` list.
+
 See [dynamic-cli-framework](https://github.com/flowscripter/dynamic-cli-framework)
 for the runnable framework and its concrete service implementations.
 
