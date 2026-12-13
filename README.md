@@ -23,16 +23,16 @@ Plugin authors should depend on this package (not the full
 
 Key exports:
 
-- `createCLIPlugin` - scaffolding helper to build a `CLIPlugin` from a `CommandFactory` and/or `ServiceProviderFactory`.
-- `CommandFactory`, `ServiceProviderFactory` - extension interfaces implemented by a plugin.
-- `Command`, `SubCommand`, `GlobalCommand`, `GroupCommand` - command types.
-- `Context`, `CLIConfig` - runtime context passed to commands.
-- Core service interfaces and their `*_SERVICE_ID` identifiers (`PrinterService`, `TableGeneratorService`, `SyntaxHighlighterService`, `ConfigurationService`, etc.) used to look up services via `Context`.
-- `StartupService`/`StartupTask`, `ShutdownService`/`ShutdownTask` - priority-ordered registration of work to run once during CLI startup/shutdown, via `registerTask({id, priority, run})` on either.
+- [`createCLIPlugin`](https://flowscripter.github.io/dynamic-cli-framework-api/functions/createCLIPlugin.html) - scaffolding helper to build a [`CLIPlugin`](https://flowscripter.github.io/dynamic-cli-framework-api/interfaces/CLIPlugin.html) from a [`CommandFactory`](https://flowscripter.github.io/dynamic-cli-framework-api/interfaces/CommandFactory.html) and/or [`ServiceProviderFactory`](https://flowscripter.github.io/dynamic-cli-framework-api/interfaces/ServiceProviderFactory.html).
+- [`CommandFactory`](https://flowscripter.github.io/dynamic-cli-framework-api/interfaces/CommandFactory.html), [`ServiceProviderFactory`](https://flowscripter.github.io/dynamic-cli-framework-api/interfaces/ServiceProviderFactory.html) - extension interfaces implemented by a plugin.
+- [`Command`](https://flowscripter.github.io/dynamic-cli-framework-api/interfaces/Command.html), [`SubCommand`](https://flowscripter.github.io/dynamic-cli-framework-api/interfaces/SubCommand.html), [`GlobalCommand`](https://flowscripter.github.io/dynamic-cli-framework-api/interfaces/GlobalCommand.html), [`GroupCommand`](https://flowscripter.github.io/dynamic-cli-framework-api/interfaces/GroupCommand.html) - command types.
+- [`Context`](https://flowscripter.github.io/dynamic-cli-framework-api/interfaces/Context.html), [`CLIConfig`](https://flowscripter.github.io/dynamic-cli-framework-api/interfaces/CLIConfig.html) - runtime context passed to commands.
+- Core service interfaces and their `*_SERVICE_ID` identifiers ([`PrinterService`](https://flowscripter.github.io/dynamic-cli-framework-api/interfaces/PrinterService.html), [`TableGeneratorService`](https://flowscripter.github.io/dynamic-cli-framework-api/interfaces/TableGeneratorService.html), [`SyntaxHighlighterService`](https://flowscripter.github.io/dynamic-cli-framework-api/interfaces/SyntaxHighlighterService.html), [`ConfigurationService`](https://flowscripter.github.io/dynamic-cli-framework-api/interfaces/ConfigurationService.html), etc.) used to look up services via [`Context`](https://flowscripter.github.io/dynamic-cli-framework-api/interfaces/Context.html).
+- [`StartupService`](https://flowscripter.github.io/dynamic-cli-framework-api/interfaces/StartupService.html)/[`StartupTask`](https://flowscripter.github.io/dynamic-cli-framework-api/interfaces/StartupTask.html), [`ShutdownService`](https://flowscripter.github.io/dynamic-cli-framework-api/interfaces/ShutdownService.html)/[`ShutdownTask`](https://flowscripter.github.io/dynamic-cli-framework-api/interfaces/ShutdownTask.html) - priority-ordered registration of work to run once during CLI startup/shutdown, via `registerTask({id, priority, run})` on either.
 
 ### Discriminated Complex Options
 
-A `ComplexOption` can set `discriminator` to the name of one of its properties. That
+A [`ComplexOption`](https://flowscripter.github.io/dynamic-cli-framework-api/interfaces/ComplexOption.html) can set `discriminator` to the name of one of its properties. That
 property's `allowableValues` each name another property of the option (a group), and the value
 given selects exactly one group: the selected group is required and the others must be absent.
 A group can be a simple option or a nested complex option. When prompted, the discriminator is
