@@ -21,6 +21,13 @@ Plugin authors should depend on this package (not the full
 }
 ```
 
+The parameter types of `registerSyntax` on [`PrettyPrinterService`](https://flowscripter.github.io/dynamic-cli-framework-api/interfaces/PrettyPrinterService.html) and
+[`SyntaxHighlighterService`](https://flowscripter.github.io/dynamic-cli-framework-api/interfaces/SyntaxHighlighterService.html) come from `prettier` and `highlight.js`,
+which are optional peer dependencies. Install them if you use either service, or if you typecheck
+without `skipLibCheck`:
+
+`bun add prettier highlight.js`
+
 Key exports:
 
 - [`createCLIPlugin`](https://flowscripter.github.io/dynamic-cli-framework-api/functions/createCLIPlugin.html) - scaffolding helper to build a [`CLIPlugin`](https://flowscripter.github.io/dynamic-cli-framework-api/interfaces/CLIPlugin.html) from a [`CommandFactory`](https://flowscripter.github.io/dynamic-cli-framework-api/interfaces/CommandFactory.html) and/or [`ServiceProviderFactory`](https://flowscripter.github.io/dynamic-cli-framework-api/interfaces/ServiceProviderFactory.html).
