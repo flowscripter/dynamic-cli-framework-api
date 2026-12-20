@@ -140,4 +140,11 @@ export default interface UpgradeService {
    * `undefined` if this process was not started by such a restart.
    */
   readonly restartedFromVersion: string | undefined;
+
+  /**
+   * `true` if the arguments of this invocation select the CLI's upgrade command, determined
+   * before any startup task runs. `undefined` if the implementation does not provide this.
+   * A startup task can use it to omit upgrade hints when an upgrade is already requested.
+   */
+  readonly upgradeCommandSpecified?: boolean;
 }
