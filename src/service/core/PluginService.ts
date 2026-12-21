@@ -13,13 +13,14 @@ export const PLUGIN_SERVICE_ID = "@flowscripter/dynamic-cli-framework/plugin-ser
 /**
  * Service providing plugin lifecycle management for a CLI with dynamic plugin support.
  *
- * Exposes search, availability-check, install, uninstall, list, and update operations backed by a
+ * Exposes search, availability-check, install, uninstall, list, update and refresh operations backed by a
  * `MarketplacePluginManager` (see dynamic-plugin-framework). Provided by
  * `DefaultPluginServiceProvider` when plugin support is enabled via
  * `DynamicPluginRuntimeCLI` (see dynamic-cli-framework).
  *
- * After {@link install} or an upgrade, the CLI must be restarted for new or updated
- * plugin commands and service providers to become active.
+ * After {@link install}, call {@link refresh} to make the new plugin's commands and service
+ * providers active in the running CLI. After an upgrade or {@link uninstall}, the CLI must be
+ * restarted for the change to take effect.
  */
 export default interface PluginService {
   /**
@@ -72,4 +73,16 @@ export default interface PluginService {
     descriptor: Readonly<VersionedPluginDescriptor>;
     availableVersion: string;
   }>;
+
+  /**
+   * Rescan the local plugin store and register the command and service provider extensions of
+   * newly installed plugins.
+   *
+   * The rescan only adds: extensions that are already registered are left alone. An upgraded or
+   * removed plugin takes effect after the CLI restarts.
+   *
+   * @throws an error naming each plugin whose new extensions failed to import or register. The
+   * extensions of the other plugins are registered before the error is thrown.
+   */
+  refresh(): Promise<void>;
 }
