@@ -46,8 +46,6 @@
     "@flowscripter/dynamic-plugin-framework": "2.4.0",
     "@types/bun": "^1.5.0",
     "highlight.js": "^11.13.0",
-    "oxfmt": "0.83.0",
-    "oxlint": "1.98.0",
     "prettier": "^3.10.3"
   },
   "peerDependencies": {
