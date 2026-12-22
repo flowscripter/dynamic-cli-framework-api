@@ -1,6 +1,7 @@
 import type { SingleValueType } from "../../Value.ts";
 
-export const PROMPTER_SERVICE_ID = "@flowscripter/dynamic-cli-framework/prompter-service";
+export const PROMPTER_SERVICE_ID =
+  "@flowscripter/dynamic-cli-framework/prompter-service";
 
 export enum PromptType {
   SINGLE_SELECT = 0,
@@ -38,5 +39,7 @@ export default interface PrompterService {
 
   prompt(prompt: Prompt): Promise<PromptResult>;
 
-  promptAll(prompts: ReadonlyArray<Prompt>): Promise<ReadonlyArray<PromptResult>>;
+  promptAll(
+    prompts: ReadonlyArray<Prompt>,
+  ): Promise<ReadonlyArray<PromptResult>>;
 }

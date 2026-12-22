@@ -8,7 +8,8 @@ import type {
  *
  * Pass to {@link Context.getServiceById} to retrieve the active {@link PluginService} instance.
  */
-export const PLUGIN_SERVICE_ID = "@flowscripter/dynamic-cli-framework/plugin-service";
+export const PLUGIN_SERVICE_ID =
+  "@flowscripter/dynamic-cli-framework/plugin-service";
 
 /**
  * Service providing plugin lifecycle management for a CLI with dynamic plugin support.
@@ -29,7 +30,9 @@ export default interface PluginService {
    * @param query criteria to filter results by.
    * @returns an async iterable of matching {@link VersionedPluginDescriptor} entries.
    */
-  search(query: Readonly<SearchQuery>): AsyncIterable<Readonly<VersionedPluginDescriptor>>;
+  search(
+    query: Readonly<SearchQuery>,
+  ): AsyncIterable<Readonly<VersionedPluginDescriptor>>;
 
   /**
    * Check whether a plugin, optionally at a specific version, is available from the remote

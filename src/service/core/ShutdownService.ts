@@ -1,4 +1,5 @@
-export const SHUTDOWN_SERVICE_ID = "@flowscripter/dynamic-cli-framework/shutdown-service";
+export const SHUTDOWN_SERVICE_ID =
+  "@flowscripter/dynamic-cli-framework/shutdown-service";
 
 /**
  * A unit of work to run once during CLI shutdown, in {@link ShutdownTask.priority} order.

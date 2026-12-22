@@ -1,4 +1,5 @@
-export const UPGRADE_SERVICE_ID = "@flowscripter/dynamic-cli-framework/upgrade-service";
+export const UPGRADE_SERVICE_ID =
+  "@flowscripter/dynamic-cli-framework/upgrade-service";
 
 /**
  * Operating systems an {@link UpgradeService} implementation may support.

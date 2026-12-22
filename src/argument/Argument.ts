@@ -1,4 +1,9 @@
-import type { SingleValueType, Values, ValueType, ValueTypeName } from "../Value.ts";
+import type {
+  SingleValueType,
+  Values,
+  ValueType,
+  ValueTypeName,
+} from "../Value.ts";
 import type ValidationContext from "./ValidationContext.ts";
 
 /**
