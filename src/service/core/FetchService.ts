@@ -1,4 +1,5 @@
-export const FETCH_SERVICE_ID = "@flowscripter/dynamic-cli-framework/fetch-service";
+export const FETCH_SERVICE_ID =
+  "@flowscripter/dynamic-cli-framework/fetch-service";
 
 /**
  * Options for {@link FetchService.fetch}. Extends the standard `RequestInit` so any request

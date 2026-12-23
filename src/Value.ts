@@ -74,7 +74,8 @@ export type PopulatedSingleValueType = SingleValueType | undefined;
  * Populated value types are very similar to {@link ValueType} but allow for illegal
  * undefined values.
  */
-export type PopulatedValueType = PopulatedSingleValueType | Array<PopulatedSingleValueType>;
+export type PopulatedValueType =
+  PopulatedSingleValueType | Array<PopulatedSingleValueType>;
 
 /**
  * Populated values are very similar to {@link Values} but allow for illegal

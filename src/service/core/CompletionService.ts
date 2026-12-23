@@ -1,4 +1,5 @@
-export const COMPLETION_SERVICE_ID = "@flowscripter/dynamic-cli-framework/completion-service";
+export const COMPLETION_SERVICE_ID =
+  "@flowscripter/dynamic-cli-framework/completion-service";
 
 export enum ShellType {
   BASH = "bash",
@@ -36,11 +37,18 @@ export default interface CompletionService {
     cursorPosition: number,
   ): Promise<ReadonlyArray<CompletionItem>>;
 
-  getBootstrapScript(shellType: ShellType, cliName: string, executablePath: string): string;
+  getBootstrapScript(
+    shellType: ShellType,
+    cliName: string,
+    executablePath: string,
+  ): string;
 
   getDefaultConfigPath(shellType: ShellType): string;
 
   validateShellEnvironment(shellType: ShellType): Promise<boolean>;
 
-  formatCompletions(shellType: ShellType, completions: ReadonlyArray<CompletionItem>): string;
+  formatCompletions(
+    shellType: ShellType,
+    completions: ReadonlyArray<CompletionItem>,
+  ): string;
 }

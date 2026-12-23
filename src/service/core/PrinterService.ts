@@ -1,4 +1,5 @@
-export const PRINTER_SERVICE_ID = "@flowscripter/dynamic-cli-framework/printer-service";
+export const PRINTER_SERVICE_ID =
+  "@flowscripter/dynamic-cli-framework/printer-service";
 import { WritableStream } from "node:stream/web";
 
 /**

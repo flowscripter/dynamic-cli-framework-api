@@ -28,7 +28,10 @@ export type { default as SubCommand } from "./src/command/SubCommand.ts";
 export type { default as UsageExample } from "./src/command/UsageExample.ts";
 
 // Service API
-export type { ServiceInfo, ServiceProvider } from "./src/service/ServiceProvider.ts";
+export type {
+  ServiceInfo,
+  ServiceProvider,
+} from "./src/service/ServiceProvider.ts";
 
 // Registry API
 export type { default as CommandRegistry } from "./src/registry/CommandRegistry.ts";
@@ -65,7 +68,12 @@ export type { FetchOptions } from "./src/service/core/FetchService.ts";
 
 export { PRINTER_SERVICE_ID } from "./src/service/core/PrinterService.ts";
 export type { default as PrinterService } from "./src/service/core/PrinterService.ts";
-export { Icon, Level, ProgressStyle, SpinnerStyle } from "./src/service/core/PrinterService.ts";
+export {
+  Icon,
+  Level,
+  ProgressStyle,
+  SpinnerStyle,
+} from "./src/service/core/PrinterService.ts";
 export type { ProgressBarOptions } from "./src/service/core/PrinterService.ts";
 
 export { SHUTDOWN_SERVICE_ID } from "./src/service/core/ShutdownService.ts";
@@ -85,7 +93,10 @@ export type {
 
 export { SPAWN_SERVICE_ID } from "./src/service/core/SpawnService.ts";
 export type { default as SpawnService } from "./src/service/core/SpawnService.ts";
-export type { SpawnOptions, SpawnResult } from "./src/service/core/SpawnService.ts";
+export type {
+  SpawnOptions,
+  SpawnResult,
+} from "./src/service/core/SpawnService.ts";
 
 export { SYNTAX_HIGHLIGHTER_SERVICE_ID } from "./src/service/core/SyntaxHighlighterService.ts";
 export type { default as SyntaxHighlighterService } from "./src/service/core/SyntaxHighlighterService.ts";
@@ -122,7 +133,10 @@ export {
 
 export { COMPLETION_SERVICE_ID } from "./src/service/core/CompletionService.ts";
 export type { default as CompletionService } from "./src/service/core/CompletionService.ts";
-export { type CompletionItem, ShellType } from "./src/service/core/CompletionService.ts";
+export {
+  type CompletionItem,
+  ShellType,
+} from "./src/service/core/CompletionService.ts";
 
 export { PROMPTER_SERVICE_ID } from "./src/service/core/PrompterService.ts";
 export type { default as PrompterService } from "./src/service/core/PrompterService.ts";
@@ -174,4 +188,7 @@ export {
   SupportedOs,
 } from "./src/service/core/UpgradeService.ts";
 export type { default as UpgradeService } from "./src/service/core/UpgradeService.ts";
-export type { UpgradeCheckResult, UpgradeResult } from "./src/service/core/UpgradeService.ts";
+export type {
+  UpgradeCheckResult,
+  UpgradeResult,
+} from "./src/service/core/UpgradeService.ts";

@@ -1,4 +1,5 @@
-export const SPAWN_SERVICE_ID = "@flowscripter/dynamic-cli-framework/spawn-service";
+export const SPAWN_SERVICE_ID =
+  "@flowscripter/dynamic-cli-framework/spawn-service";
 
 /**
  * Outcome of a {@link SpawnService.spawn} call.
@@ -70,5 +71,8 @@ export default interface SpawnService {
    *
    * @return the {@link SpawnResult}. Never rejects.
    */
-  spawn(command: ReadonlyArray<string>, options?: SpawnOptions): Promise<SpawnResult>;
+  spawn(
+    command: ReadonlyArray<string>,
+    options?: SpawnOptions,
+  ): Promise<SpawnResult>;
 }

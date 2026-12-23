@@ -1,4 +1,7 @@
-import type { Plugin, ExtensionDescriptor } from "@flowscripter/dynamic-plugin-framework";
+import type {
+  Plugin,
+  ExtensionDescriptor,
+} from "@flowscripter/dynamic-plugin-framework";
 import type CommandFactory from "./CommandFactory.ts";
 import { DYNAMIC_CLI_FRAMEWORK_COMMAND_FACTORY_EXTENSION_POINT } from "./CommandFactory.ts";
 import type ServiceProviderFactory from "./ServiceProviderFactory.ts";
@@ -31,6 +34,7 @@ export interface ServiceProviderFactoryExtensionDescriptor extends ExtensionDesc
  */
 export default interface CLIPlugin extends Plugin {
   readonly extensionDescriptors: ReadonlyArray<
-    CommandFactoryExtensionDescriptor | ServiceProviderFactoryExtensionDescriptor
+    | CommandFactoryExtensionDescriptor
+    | ServiceProviderFactoryExtensionDescriptor
   >;
 }

@@ -7,8 +7,7 @@ import type CLIPlugin from "./CLIPlugin.ts";
 export interface CLIPluginOptions {
   readonly commandFactory?: CommandFactory | (() => Promise<CommandFactory>);
   readonly serviceProviderFactory?:
-    | ServiceProviderFactory
-    | (() => Promise<ServiceProviderFactory>);
+    ServiceProviderFactory | (() => Promise<ServiceProviderFactory>);
   readonly pluginData?: ReadonlyMap<string, string>;
 }
 
@@ -25,7 +24,9 @@ export default function createCLIPlugin(options: CLIPluginOptions): CLIPlugin {
       extensionPoint: DYNAMIC_CLI_FRAMEWORK_COMMAND_FACTORY_EXTENSION_POINT,
       factory: {
         create: async () =>
-          typeof commandFactory === "function" ? commandFactory() : commandFactory,
+          typeof commandFactory === "function"
+            ? commandFactory()
+            : commandFactory,
       },
     });
   }
@@ -33,7 +34,8 @@ export default function createCLIPlugin(options: CLIPluginOptions): CLIPlugin {
   if (options.serviceProviderFactory) {
     const serviceProviderFactory = options.serviceProviderFactory;
     extensionDescriptors.push({
-      extensionPoint: DYNAMIC_CLI_FRAMEWORK_SERVICE_PROVIDER_FACTORY_EXTENSION_POINT,
+      extensionPoint:
+        DYNAMIC_CLI_FRAMEWORK_SERVICE_PROVIDER_FACTORY_EXTENSION_POINT,
       factory: {
         create: async () =>
           typeof serviceProviderFactory === "function"

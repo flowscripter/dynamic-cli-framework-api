@@ -2,7 +2,8 @@ import type GlobalModifierCommand from "../../command/GlobalModifierCommand.ts";
 import type CLIConfig from "../../CLIConfig.ts";
 import type { RunState } from "../../RunResult.ts";
 
-export const STARTUP_SERVICE_ID = "@flowscripter/dynamic-cli-framework/startup-service";
+export const STARTUP_SERVICE_ID =
+  "@flowscripter/dynamic-cli-framework/startup-service";
 
 /**
  * Minimal, read-only view of the CLI's {@link Context} passed to a {@link StartupTask}.
