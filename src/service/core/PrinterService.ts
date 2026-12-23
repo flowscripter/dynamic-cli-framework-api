@@ -286,7 +286,8 @@ export default interface PrinterService {
 
   /**
    * Return the provided text wrapped in an OSC 8 hyperlink to the specified URL.
-   * Has no effect if {@link hyperlinksEnabled} is `false`, in which case the text is returned unchanged.
+   * If {@link hyperlinksEnabled} is `false`, returns `text: url` so the URL stays visible in plain output,
+   * or just the URL when `text` and `url` are the same.
    *
    * @param text the text to display as the hyperlink.
    * @param url the URL target of the hyperlink.
