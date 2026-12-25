@@ -43,7 +43,7 @@
     "prepare": "tsc -p tsconfig.build.json"
   },
   "devDependencies": {
-    "@flowscripter/dynamic-plugin-framework": "2.4.0",
+    "@flowscripter/dynamic-plugin-framework": "2.7.0",
     "@types/bun": "^1.5.0",
     "highlight.js": "^11.13.0",
     "prettier": "^3.10.3"
